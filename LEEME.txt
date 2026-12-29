@@ -1,0 +1,129 @@
+SYSTEM LUX 3 - GUIA DE INICIO RAPIDO (Windows)
+===============================================
+
+REQUISITOS (se instalan una sola vez)
+  1. Java JDK 17 o superior ........ https://adoptium.net
+  2. Node.js LTS 20 o superior ..... https://nodejs.org
+  3. Internet la primera vez (descarga dependencias)
+
+INICIAR
+  Opcion A (todo junto):  doble clic en  iniciar-todo.bat
+  Opcion B (por separado):
+        backend\iniciar-backend.bat     -> http://localhost:8080
+        frontend\iniciar-frontend.bat   -> http://localhost:4200
+
+  Usuario: admin      Clave: admin123
+  (cambia esa clave en "Mi cuenta" si algun dia usas el sistema fuera de tu PC)
+
+  IMPORTANTE al actualizar desde la version 2: la primera vez tarda mas porque
+  el front instala dos paquetes nuevos (qrcode). Cierra sesion y vuelve a entrar.
+
+NOVEDADES DE LA VERSION 3
+  1. DATOS JUDICIALES en cada caso: numero de proceso, juzgado, materia, tipo de
+     accion y contraparte. En el detalle del caso, el boton "Consultar en eSATJE"
+     copia el numero y abre el portal de consulta de la Funcion Judicial.
+     (El portal exige captcha: el sistema NO lo evita ni lo consulta solo.)
+  2. DOCUMENTOS por caso: PDF, Word, Excel, PowerPoint, texto e imagenes, maximo
+     10 MB por archivo. Se guardan en la base de datos. Quien sube un documento
+     avisa al resto del equipo como cualquier otro cambio.
+  3. HONORARIOS Y PAGOS por caso: honorarios pactados, abonos, gastos y saldo.
+     El numero de factura es solo una referencia; NO hay conexion con el SRI.
+  4. RECORDATORIOS por correo (opcional) y boton de WhatsApp en el detalle del
+     caso (abre el chat con el mensaje escrito; lo envias tu).
+  5. ABOGADO RESPONSABLE y CASOS CONFIDENCIALES, con tres roles.
+  6. CALCULADORA DE TERMINOS (menu lateral): dias habiles o calendario con los
+     feriados nacionales de Ecuador y dias no laborables que agregue el
+     administrador. Es una herramienta de APOYO: verifica con el calendario
+     oficial y tu criterio juridico.
+  7. SEGURIDAD: verificacion en dos pasos (Mi cuenta), bloqueo tras 5 intentos
+     fallidos, y respaldos (ZIP descargable + copia automatica local).
+  8. IA (opcional): resumen del caso y borradores de escritos. Desactivada hasta
+     que definas ANTHROPIC_API_KEY.
+
+ROLES
+                                   Administrador   Abogado   Secretaria
+  Ver y editar casos/clientes/eventos     si           si         si
+  Subir y descargar documentos            si           si         si
+  Eliminar casos, clientes, documentos    si           si         no
+  Honorarios y pagos                      si           si         no
+  Resumen y borradores con IA             si           si         no
+  Usuarios, respaldos, recordatorios      si           no         no
+  Dias no laborables (agregar/quitar)     si           no         no
+
+  - Los usuarios creados antes (rol "USER") pasan a ser Secretaria. Para que
+    uno de ellos sea Abogado: Usuarios > Editar.
+  - Un caso CONFIDENCIAL solo lo ven los administradores y su abogado
+    responsable (no aparece en listas, calendario, avisos ni historial de los demas).
+  - Cambiar el responsable, marcar confidencial, fijar honorarios y eliminar el
+    caso: solo el administrador o el abogado responsable (o cualquier abogado si
+    el caso no tiene responsable).
+  - Si un abogado crea un caso sin elegir responsable, queda como responsable.
+
+AVISOS EN TIEMPO REAL
+  - Cada persona debe tener SU PROPIA cuenta (menu lateral > Usuarios).
+  - Cuando otra persona crea, modifica, finaliza o elimina un caso o evento, o
+    sube un documento, tu pantalla lo detecta en unos 10 segundos: aparece un
+    aviso, la campana suma un numero y las listas se actualizan solas.
+  - Dentro de un caso, si otra persona lo cambia, sale un banner "Ver cambios".
+    Si intentas guardar sobre una version vieja, el sistema te avisa.
+  - Como PROBAR: crea "secretaria" en Usuarios, abre dos navegadores (uno normal
+    y una ventana privada) y cambia un caso con cada usuario.
+
+BASE DE DATOS LOCAL
+  - Se crea SOLA la primera vez que inicia el backend, en backend\data\
+  - Tambien se crea solo el usuario admin (solo si no existen usuarios).
+  - Las tablas y columnas nuevas se crean solas al iniciar.
+  - Para empezar de cero: backend\reiniciar-base-de-datos.bat
+  - RESPALDO AUTOMATICO LOCAL: al iniciar (si hoy no hay uno) y cada noche a las
+    02:00 se guarda un ZIP en backend\respaldos\ (se conservan los ultimos 14).
+    Contiene datos confidenciales: no lo subas a GitHub (ya esta en .gitignore).
+  - El respaldo es una COPIA para guardar y consultar. NO hay restauracion
+    automatica: para recuperar una base local, copia la carpeta backend\data\
+    cuando el backend este detenido.
+
+PRODUCCION (Render u otro hosting)  -  NO uses el perfil local
+  Variables de entorno obligatorias del backend:
+     DB_URL, DB_USER, DB_PASSWORD   (PostgreSQL)
+     JWT_SECRET                     (openssl rand -base64 48)
+     CORS_ORIGINS                   (URL publica del front, sin "/" final)
+     ADMIN_USER                     (tu usuario administrador actual)
+     ADMIN_PASSWORD                 (solo si la BD esta vacia)
+
+  Opcionales:
+     RECORDATORIOS_ACTIVOS=true     activa el resumen diario por correo
+     RECORDATORIOS_DIAS=3           cuantos dias hacia adelante avisar
+     RECORDATORIOS_HORA=7           hora (Ecuador) a partir de la cual se envia
+     SPRING_MAIL_HOST               ej. smtp.gmail.com
+     SPRING_MAIL_PORT               ej. 587
+     SPRING_MAIL_USERNAME           cuenta que envia
+     SPRING_MAIL_PASSWORD           clave de aplicacion (en Gmail: "contrasena de aplicacion")
+     ANTHROPIC_API_KEY              activa la IA (se cobra por uso a tu cuenta de Anthropic)
+     ANTHROPIC_MODEL                por defecto claude-sonnet-5-5
+     IA_MAX_DIARIO=50               tope de consultas de IA por usuario y dia
+     RESPALDOS_ACTIVOS=true         copia automatica a carpeta (el disco de Render
+                                    es temporal: alli NO sirve; usa el boton
+                                    "Descargar respaldo" y los respaldos de tu proveedor)
+
+  - Los recordatorios por correo llevan titulos de caso y numero de proceso,
+    nunca nombres de clientes. Cada usuario agrega su correo en "Mi cuenta".
+    Si el servidor gratuito estaba dormido a la hora programada, el resumen se
+    envia cuando despierta (una vez al dia por usuario).
+  - IA: se envian solo datos del caso (titulo, descripcion, estado, materia,
+    tipo de accion, juzgado, fechas, historial). NO se envian nombres de
+    clientes, cedula, telefono, contraparte, numero de proceso ni documentos.
+    Aun asi, si escribes datos personales en la descripcion, se enviaran. El
+    texto generado es un BORRADOR: puede contener errores; revisalo siempre.
+  - Los documentos se guardan en PostgreSQL. Las bases gratuitas tienen poco
+    espacio y pueden caducar: para uso real contrata una base con respaldos.
+  - Despliega primero el backend y despues el front.
+  - Las contrasenas antiguas en texto plano se convierten a BCrypt en el primer login.
+  - Antes de desplegar contra tu BD real, prueba con una COPIA.
+
+SI ALGO FALLA
+  - "No se pudo conectar con el servidor": el backend no esta iniciado.
+  - Puerto 8080 u 4200 ocupado: cierra el programa que lo use.
+  - Error de Java: ejecuta  java -version  (debe ser 17 o mayor).
+  - Al subir un documento sale error de base de datos (solo en local): avisame
+    con el mensaje que aparece en la ventana del backend.
+  - Perdiste el telefono de la verificacion en dos pasos: otro administrador va
+    a Usuarios > "Quitar 2 pasos".

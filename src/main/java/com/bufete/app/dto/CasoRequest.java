@@ -1,65 +1,53 @@
 package com.bufete.app.dto;
 
-import java.sql.Date;
-
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import lombok.Data;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Data
 public class CasoRequest {
 
+    @NotBlank(message = "El título es obligatorio")
+    @Size(max = 255, message = "El título es demasiado largo")
     private String titulo;
-    private String descripcion;
-    private String estado;
-    private Date fechaInicio;
-    private Date fechaLimite;
 
+    private String descripcion;
+
+    @NotBlank(message = "El estado es obligatorio")
+    private String estado;
+
+    private LocalDate fechaInicio;
+    private LocalDate fechaLimite;
+
+    @NotNull(message = "Debe seleccionar un cliente")
     private Long clienteId;
 
-	public String getTitulo() {
-		return titulo;
-	}
+    // ---- Datos judiciales ----
+    @Size(max = 60, message = "El número de proceso es demasiado largo")
+    private String numeroProceso;
 
-	public void setTitulo(String titulo) {
-		this.titulo = titulo;
-	}
+    @Size(max = 200, message = "El juzgado es demasiado largo")
+    private String juzgado;
 
-	public String getDescripcion() {
-		return descripcion;
-	}
+    @Size(max = 60, message = "La materia es demasiado larga")
+    private String materia;
 
-	public void setDescripcion(String descripcion) {
-		this.descripcion = descripcion;
-	}
+    @Size(max = 120, message = "El tipo de acción es demasiado largo")
+    private String tipoAccion;
 
-	public String getEstado() {
-		return estado;
-	}
+    @Size(max = 200, message = "La contraparte es demasiado larga")
+    private String contraparte;
 
-	public void setEstado(String estado) {
-		this.estado = estado;
-	}
+    // ---- Responsable y privacidad ----
+    @Size(max = 50)
+    private String abogadoResponsable;
 
-	public Date getFechaInicio() {
-		return fechaInicio;
-	}
+    private Boolean confidencial;
 
-	public void setFechaInicio(Date fechaInicio) {
-		this.fechaInicio = fechaInicio;
-	}
-
-	public Date getFechaLimite() {
-		return fechaLimite;
-	}
-
-	public void setFechaLimite(Date fechaLimite) {
-		this.fechaLimite = fechaLimite;
-	}
-
-	public Long getClienteId() {
-		return clienteId;
-	}
-
-	public void setClienteId(Long clienteId) {
-		this.clienteId = clienteId;
-	}
+    /** Opcional: fechaActualizacion que el usuario tenia al abrir el caso (detecta ediciones simultaneas). */
+    private LocalDateTime fechaActualizacionBase;
 }

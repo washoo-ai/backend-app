@@ -3,11 +3,15 @@ package com.bufete.app.service;
 import com.bufete.app.dto.ClienteRequest;
 import com.bufete.app.model.Cliente;
 import com.bufete.app.repository.ClienteRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
 @Service
+@Transactional(readOnly = true)
 public class ClienteServiceImpl implements ClienteService {
 
     private final ClienteRepository repo;
@@ -17,23 +21,12 @@ public class ClienteServiceImpl implements ClienteService {
     }
 
     @Override
-    public Cliente crearCliente(ClienteRequest request) {
-
-        if (repo.existsByCedula(request.getCedula())) {
-            throw new RuntimeException("La cédula ya existe");
+    @Transactional
+    public Cliente crearCliente(ClienteRequest r) {
+        if (repo.existsByCedula(r.getCedula())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cédula ya está registrada");
         }
-
-        Cliente c = new Cliente();
-        c.setCedula(request.getCedula());
-        c.setNombres(request.getNombres());
-        c.setApellidos(request.getApellidos());
-        c.setEdad(request.getEdad());
-        c.setEstadoCivil(request.getEstadoCivil());
-        c.setObservaciones(request.getObservaciones());
-        c.setTelefono(request.getTelefono());
-        
-
-        return repo.save(c);
+        return repo.save(aplicar(new Cliente(), r));
     }
 
     @Override
@@ -43,31 +36,35 @@ public class ClienteServiceImpl implements ClienteService {
 
     @Override
     public Cliente obtenerCliente(Long id) {
-        return repo.findById(id)
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+        return repo.findById(id).orElseThrow(() ->
+                new ResponseStatusException(HttpStatus.NOT_FOUND, "Cliente no encontrado"));
     }
 
     @Override
-    public Cliente actualizarCliente(Long id, ClienteRequest request) {
-
+    @Transactional
+    public Cliente actualizarCliente(Long id, ClienteRequest r) {
         Cliente c = obtenerCliente(id);
-        System.out.println("TELEFONO QUE LLEGA: " + request.getTelefono());
-
-        c.setCedula(request.getCedula());
-        c.setNombres(request.getNombres());
-        c.setApellidos(request.getApellidos());
-        c.setEdad(request.getEdad());
-        c.setEstadoCivil(request.getEstadoCivil());
-        c.setObservaciones(request.getObservaciones());
-        if (request.getTelefono() != null) {
-            c.setTelefono(request.getTelefono());
+        if (repo.existsByCedulaAndIdNot(r.getCedula(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cédula pertenece a otro cliente");
         }
-
-        return repo.save(c);
+        return repo.save(aplicar(c, r));
     }
 
     @Override
+    @Transactional
     public void eliminarCliente(Long id) {
-        repo.deleteById(id);
+        repo.delete(obtenerCliente(id));
+        repo.flush(); // si tiene casos asociados, responde 409 en vez de 500
+    }
+
+    private Cliente aplicar(Cliente c, ClienteRequest r) {
+        c.setCedula(r.getCedula());
+        c.setNombres(r.getNombres());
+        c.setApellidos(r.getApellidos());
+        c.setEdad(r.getEdad());
+        c.setTelefono(r.getTelefono());
+        c.setEstadoCivil(r.getEstadoCivil());
+        c.setObservaciones(r.getObservaciones());
+        return c;
     }
 }

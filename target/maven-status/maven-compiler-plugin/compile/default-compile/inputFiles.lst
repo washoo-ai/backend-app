@@ -1,26 +1,85 @@
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\AppApplication.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\config\SecurityConfig.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\controller\AuthController.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\controller\CasoController.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\controller\ClienteController.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\controller\EventoController.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\controller\TestController.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\dto\AuthResponse.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\dto\CasoRequest.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\dto\ClienteRequest.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\dto\LoginRequest.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\model\Caso.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\model\Cliente.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\model\Evento.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\model\User.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\repository\CasoRepository.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\repository\ClienteRepository.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\repository\EventoRepository.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\repository\UserRepository.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\security\JwtFilter.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\security\JwtUtil.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\security\UserDetailsServiceImpl.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\service\CasoService.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\service\ClienteService.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\service\ClienteServiceImpl.java
-C:\Users\HP\bufete-app\backend-springboot\app\src\main\java\com\bufete\app\service\EventoService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\AppApplication.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\config\DataInitializer.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\config\SecurityConfig.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\AbogadoController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\ActividadController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\AuthController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\BackupController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\CasoController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\ClienteController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\CuentaController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\DocumentoController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\EventoController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\FinanzasController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\HealthController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\IaController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\NotificacionController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\RecordatorioController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\TerminoController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\controller\UsuarioController.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\AuthResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\CambioClavePropiaRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\CambioClaveRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\CasoRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\ClienteRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\CodigoRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\CuentaResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\DesactivarMfaRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\EmailRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\EventoRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\FeriadoItem.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\FeriadoRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\FinanzasResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\HonorariosRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\IaBorradorRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\IaResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\LoginRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\MfaLoginRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\PagoRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\PendientesResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\TerminoResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\UsuarioRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\UsuarioResponse.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\UsuarioUpdateRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\dto\VistoRequest.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\exception\GlobalExceptionHandler.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Actividad.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Caso.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Cliente.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Documento.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Evento.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Feriado.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\NotificacionVista.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\Pago.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\RecordatorioEnviado.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\model\User.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\ActividadRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\CasoConfidencialView.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\CasoRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\ClienteRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\DocumentoRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\DocumentoResumen.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\EventoRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\FeriadoRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\NotificacionVistaRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\PagoRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\RecordatorioEnviadoRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\repository\UserRepository.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\security\JwtFilter.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\security\JwtUtil.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\security\UserDetailsServiceImpl.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\AccesoService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\ActividadService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\AsistenteIaService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\BackupService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\CasoService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\ClienteService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\ClienteServiceImpl.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\DocumentoService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\EventoService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\FinanzasService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\LoginAttemptService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\RecordatorioService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\RespaldoProgramado.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\TerminoService.java
+C:\Users\HP\Desktop\Tio\version calude\Nueva carpeta\sistema-lux-completo\sistema-lux\backend\src\main\java\com\bufete\app\service\TotpService.java
