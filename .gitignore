@@ -1,0 +1,12 @@
+target/
+bin/
+data/
+app.zip_expanded/
+.metadata/
+.settings/
+.classpath
+.project
+.idea/
+*.log
+.env
+respaldos/

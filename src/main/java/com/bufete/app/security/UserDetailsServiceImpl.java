@@ -6,8 +6,6 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
-import java.util.Optional;
-
 
 @Service
 public class UserDetailsServiceImpl implements UserDetailsService {
@@ -21,17 +19,13 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
 
-    	User user = userRepository.findByUsername(username);
-    	if (user == null) {
-    	    throw new UsernameNotFoundException("Usuario no encontrado: " + username);
-    	}
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 
-        return org.springframework.security.core.userdetails.User
-                .builder()
+        return org.springframework.security.core.userdetails.User.builder()
                 .username(user.getUsername())
-                .password(user.getPassword())   // debe estar encriptada
-                .roles(user.getRole())          // ADMIN → ROLE_ADMIN
+                .password(user.getPassword())
+                .roles(user.normalizedRole())
                 .build();
     }
 }
-
