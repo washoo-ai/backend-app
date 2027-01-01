@@ -1,0 +1,7 @@
+REM Copia este archivo como correo-local.bat (sin .ejemplo) y completa tus datos.
+REM correo-local.bat NO se sube a Git: ahi vive tu clave de correo.
+set RECORDATORIOS_ACTIVOS=true
+set SPRING_MAIL_HOST=smtp.gmail.com
+set SPRING_MAIL_PORT=587
+set SPRING_MAIL_USERNAME=TU_CORREO@gmail.com
+set SPRING_MAIL_PASSWORD=LAS16LETRASJUNTAS

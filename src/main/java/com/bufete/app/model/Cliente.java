@@ -12,7 +12,8 @@ public class Cliente {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 10)
+    /** Cédula (10 dígitos) o RUC (13 dígitos). */
+    @Column(nullable = false, unique = true, length = 13)
     private String cedula;
 
     @Column(nullable = false, length = 100)

@@ -50,6 +50,22 @@ public class Caso {
     @Column(length = 200)
     private String contraparte;
 
+    // ---- Termino de ley con el que se calculo la fecha limite (opcional) ----
+    /** Dias del termino (si la fecha limite se calculo con la calculadora de terminos). */
+    private Integer terminoDias;
+
+    /** HABILES o CALENDARIO. */
+    @Column(length = 12)
+    private String terminoTipo;
+
+    /** Fecha de notificacion desde la que se conto el termino. */
+    private LocalDate terminoNotificacion;
+
+    // ---- Archivo fisico (cuando el caso se finaliza) ----
+    /** Donde esta guardado el expediente fisico (estante, caja, archivo general...). */
+    @Column(length = 300)
+    private String ubicacionArchivo;
+
     // ---- Responsable y privacidad ----
     /** Username del abogado responsable. */
     @Column(length = 50)

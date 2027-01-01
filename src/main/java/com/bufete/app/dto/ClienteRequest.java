@@ -6,8 +6,9 @@ import lombok.Data;
 @Data
 public class ClienteRequest {
 
-    @NotBlank(message = "La cédula es obligatoria")
-    @Size(max = 10, message = "La cédula admite máximo 10 caracteres")
+    @NotBlank(message = "La cédula o el RUC es obligatorio")
+    @Pattern(regexp = "^(\\d{10}|\\d{13})$",
+            message = "Ingrese una cédula (10 dígitos) o un RUC (13 dígitos), solo números")
     private String cedula;
 
     @NotBlank(message = "Los nombres son obligatorios")

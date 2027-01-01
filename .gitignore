@@ -10,3 +10,5 @@ app.zip_expanded/
 *.log
 .env
 respaldos/
+
+correo-local.bat
