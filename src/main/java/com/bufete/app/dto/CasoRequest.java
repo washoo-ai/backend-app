@@ -1,7 +1,10 @@
 package com.bufete.app.dto;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -41,6 +44,20 @@ public class CasoRequest {
 
     @Size(max = 200, message = "La contraparte es demasiado larga")
     private String contraparte;
+
+    // ---- Termino de ley (opcional) ----
+    @Min(value = 1, message = "El término debe ser de al menos 1 día")
+    @Max(value = 1000, message = "El término no puede pasar de 1000 días")
+    private Integer terminoDias;
+
+    @Pattern(regexp = "HABILES|CALENDARIO", message = "El tipo de conteo debe ser HABILES o CALENDARIO")
+    private String terminoTipo;
+
+    private LocalDate terminoNotificacion;
+
+    // ---- Archivo fisico ----
+    @Size(max = 300, message = "La ubicación del archivo es demasiado larga (máximo 300 caracteres)")
+    private String ubicacionArchivo;
 
     // ---- Responsable y privacidad ----
     @Size(max = 50)

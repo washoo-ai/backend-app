@@ -23,8 +23,8 @@ public class ClienteServiceImpl implements ClienteService {
     @Override
     @Transactional
     public Cliente crearCliente(ClienteRequest r) {
-        if (repo.existsByCedula(r.getCedula())) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cédula ya está registrada");
+        if (repo.existsByCedula(r.getCedula().trim())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cédula o el RUC ya está registrado");
         }
         return repo.save(aplicar(new Cliente(), r));
     }
@@ -44,8 +44,8 @@ public class ClienteServiceImpl implements ClienteService {
     @Transactional
     public Cliente actualizarCliente(Long id, ClienteRequest r) {
         Cliente c = obtenerCliente(id);
-        if (repo.existsByCedulaAndIdNot(r.getCedula(), id)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cédula pertenece a otro cliente");
+        if (repo.existsByCedulaAndIdNot(r.getCedula().trim(), id)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cédula o el RUC pertenece a otro cliente");
         }
         return repo.save(aplicar(c, r));
     }
@@ -58,7 +58,7 @@ public class ClienteServiceImpl implements ClienteService {
     }
 
     private Cliente aplicar(Cliente c, ClienteRequest r) {
-        c.setCedula(r.getCedula());
+        c.setCedula(r.getCedula().trim());
         c.setNombres(r.getNombres());
         c.setApellidos(r.getApellidos());
         c.setEdad(r.getEdad());

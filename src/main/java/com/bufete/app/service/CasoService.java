@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -33,6 +34,7 @@ public class CasoService {
     private final PagoRepository pagoRepository;
     private final ActividadService actividadService;
     private final AccesoService acceso;
+    private final TerminoService terminoService;
 
     public CasoService(CasoRepository repository,
                        ClienteRepository clienteRepository,
@@ -40,7 +42,8 @@ public class CasoService {
                        DocumentoRepository documentoRepository,
                        PagoRepository pagoRepository,
                        ActividadService actividadService,
-                       AccesoService acceso) {
+                       AccesoService acceso,
+                       TerminoService terminoService) {
         this.repository = repository;
         this.clienteRepository = clienteRepository;
         this.userRepository = userRepository;
@@ -48,6 +51,7 @@ public class CasoService {
         this.pagoRepository = pagoRepository;
         this.actividadService = actividadService;
         this.acceso = acceso;
+        this.terminoService = terminoService;
     }
 
     public List<Caso> listar() {
@@ -109,7 +113,9 @@ public class CasoService {
         String detalle;
         if (cambioEstado) {
             detalle = estadoAnterior + " → " + guardado.getEstado();
-            if (cambios.size() > 1) {
+            if ("FINALIZADO".equals(guardado.getEstado()) && guardado.getUbicacionArchivo() != null) {
+                detalle += " · Archivo físico: " + guardado.getUbicacionArchivo();
+            } else if (cambios.size() > 1) {
                 detalle += " (y otros cambios)";
             }
         } else {
@@ -169,7 +175,8 @@ public class CasoService {
         c.setDescripcion(r.getDescripcion());
         c.setEstado(r.getEstado());
         c.setFechaInicio(r.getFechaInicio());
-        c.setFechaLimite(r.getFechaLimite());
+        aplicarTermino(c, r);
+        c.setUbicacionArchivo(limpiar(r.getUbicacionArchivo()));
         c.setNumeroProceso(limpiar(r.getNumeroProceso()));
         c.setJuzgado(limpiar(r.getJuzgado()));
         c.setMateria(limpiar(r.getMateria()));
@@ -180,6 +187,39 @@ public class CasoService {
         c.setCliente(clienteRepository.findById(r.getClienteId()).orElseThrow(() ->
                 new ResponseStatusException(HttpStatus.BAD_REQUEST, "El cliente no existe")));
         return c;
+    }
+
+    /**
+     * Fecha limite y termino de ley. Si llegan los dias del termino, se guardan junto con el tipo de conteo
+     * y la fecha de notificacion; y si ademas no se indico la fecha limite, se calcula aqui.
+     * Sin dias, el termino se borra y la fecha limite es la elegida a mano.
+     */
+    private void aplicarTermino(Caso c, CasoRequest r) {
+        LocalDate limite = r.getFechaLimite();
+
+        if (r.getTerminoDias() == null) {
+            c.setTerminoDias(null);
+            c.setTerminoTipo(null);
+            c.setTerminoNotificacion(null);
+            c.setFechaLimite(limite);
+            return;
+        }
+
+        String tipo = r.getTerminoTipo() == null ? "HABILES" : r.getTerminoTipo();
+        LocalDate notificacion = r.getTerminoNotificacion() != null
+                ? r.getTerminoNotificacion() : r.getFechaInicio();
+        if (notificacion == null) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    "Para calcular el término indica la fecha de notificación o la fecha de inicio");
+        }
+        if (limite == null) {
+            limite = terminoService.calcular(notificacion, r.getTerminoDias(), tipo, true).vencimiento();
+        }
+
+        c.setTerminoDias(r.getTerminoDias());
+        c.setTerminoTipo(tipo);
+        c.setTerminoNotificacion(notificacion);
+        c.setFechaLimite(limite);
     }
 
     /** El responsable debe ser un usuario existente con rol ADMIN o ABOGADO. */
@@ -222,6 +262,10 @@ public class CasoService {
         if (!Objects.equals(c.getEstado(), r.getEstado())) d.add("estado");
         if (!Objects.equals(c.getFechaInicio(), r.getFechaInicio())) d.add("fecha de inicio");
         if (!Objects.equals(c.getFechaLimite(), r.getFechaLimite())) d.add("fecha límite");
+        if (!Objects.equals(c.getTerminoDias(), r.getTerminoDias())
+                || (r.getTerminoDias() != null
+                    && !Objects.equals(c.getTerminoTipo(), r.getTerminoTipo()))) d.add("término");
+        if (!Objects.equals(vacio(c.getUbicacionArchivo()), vacio(limpiar(r.getUbicacionArchivo())))) d.add("ubicación del archivo físico");
         Long clienteActual = c.getCliente() == null ? null : c.getCliente().getId();
         if (!Objects.equals(clienteActual, r.getClienteId())) d.add("cliente");
         if (!Objects.equals(vacio(c.getNumeroProceso()), vacio(limpiar(r.getNumeroProceso())))) d.add("número de proceso");
